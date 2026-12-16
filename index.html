@@ -447,7 +447,7 @@ details p{margin-top:12px;color:#C9CFC2}
 <footer class="wrap" style="padding-bottom:110px;text-align:center;font-size:13px;color:#5F675C">
 <img src="logo.svg" alt="LicitaFlow" style="height:32px;width:auto;margin:0 auto 14px">
 <p>O LicitaFlow é um curso independente e não tem vínculo com a Anthropic, a Meta, o Google, órgãos públicos ou portais de licitação. Claude, WhatsApp e Google Agenda são marcas de seus respectivos donos. Telas com dados de demonstração.</p>
-<p style="margin-top:14px;color:#7D857A">LicitaFlow é um produto da RBS Consultoria em Licitação Ltda · Aparecida de Goiânia/GO · dados completos nos <a href="termos.html" style="color:#9FA79A">termos de uso</a><br>Suporte: <a href="https://wa.me/5562991788032" style="color:#9FA79A">WhatsApp (62) 99178-8032</a> · <a href="privacidade.html" style="color:#9FA79A">Política de privacidade</a> · <a href="termos.html" style="color:#9FA79A">Termos de uso</a></p>
+<p style="margin-top:14px;color:#7D857A">LicitaFlow é um produto da RBS Consultoria em Licitação Ltda · Aparecida de Goiânia/GO · dados completos nos <a href="termos.html" style="color:#9FA79A">termos de uso</a><br>Suporte: <a href="https://wa.me/5562991788032" style="color:#9FA79A">WhatsApp (62) 99178-8032</a> · <a href="privacidade.html" style="color:#9FA79A">Política de privacidade</a> · <a href="termos.html" style="color:#9FA79A">Termos de uso</a> · <a href="cookies.html" style="color:#9FA79A">Cookies</a> · <a href="#" onclick="window.lfCookies&&lfCookies();return false" style="color:#9FA79A">Preferências de cookies</a></p>
 <p style="margin-top:8px;color:#4E554B">© 2026 RBS Consultoria em Licitação. Resultados dependem do uso e da conferência de cada empresa.</p>
 </footer>
 
@@ -620,6 +620,38 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;ring.classList.add(
 document.addEventListener('pointerleave',()=>ring.classList.remove('on'));
 addEventListener('pointerdown',()=>ring.classList.add('down'));addEventListener('pointerup',()=>ring.classList.remove('down'));
 });
+</script>
+
+<!-- Consentimento de cookies + Meta Pixel (só carrega depois do aceite) -->
+<style>
+#ckb{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;background:rgba(10,14,10,.96);border:1px solid rgba(200,243,29,.35);border-radius:16px;padding:16px 18px;color:#EEF2E8;font:14px/1.55 Inter,system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none}
+#ckb p{margin:0 0 12px;color:#C9CFC2}#ckb a{color:#C8F31D}
+#ckb .r{display:flex;gap:10px;flex-wrap:wrap}
+#ckb button{cursor:pointer;border-radius:999px;padding:9px 18px;font:600 14px Inter,system-ui,sans-serif;border:1px solid #C8F31D}
+#ckb .ok{background:#C8F31D;color:#030503}#ckb .no{background:transparent;color:#EEF2E8;border-color:rgba(238,242,232,.35)}
+</style>
+<div id="ckb" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+<p>Usamos cookies e o Meta Pixel para medir os resultados dos nossos anúncios. Eles só são ativados se você aceitar. Saiba mais na <a href="cookies.html">política de cookies</a> e na <a href="privacidade.html">política de privacidade</a>.</p>
+<div class="r"><button class="ok" type="button" id="ckok">Aceitar</button><button class="no" type="button" id="ckno">Recusar</button></div>
+</div>
+<script>
+(function(){
+var PIXEL='2365222314260626',K='lf_consent';
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function loadPixel(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');fbq('track','ViewContent',{content_name:'LicitaFlow',value:147,currency:'BRL'});}
+var b=document.getElementById('ckb');
+function show(){b.style.display='block'}function hide(){b.style.display='none'}
+document.getElementById('ckok').onclick=function(){set('yes');hide();loadPixel()};
+document.getElementById('ckno').onclick=function(){set('no');hide()};
+window.lfCookies=show;
+var c=get();if(c==='yes')loadPixel();else if(c!=='no')show();
+// Repassa UTMs e origem do anúncio para o checkout da Hotmart
+try{var q=new URLSearchParams(location.search),keep=new URLSearchParams();
+['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid'].forEach(function(k){if(q.get(k))keep.set(k,q.get(k))});
+if(!keep.get('src')&&q.get('utm_content'))keep.set('src',q.get('utm_content'));
+if([...keep.keys()].length){document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){var u=new URL(a.href);keep.forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.toString()})}}catch(e){}
+})();
 </script>
 </body>
 </html>
